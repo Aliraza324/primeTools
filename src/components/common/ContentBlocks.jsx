@@ -20,10 +20,10 @@ const Table = ({ head, rows }) => (
 )
 
 const Block = ({ type, text, items, head, rows }) => {
-  if (type === 'h2') return <h2 className="pt-6 text-2xl font-bold tracking-tight text-ink">{text}</h2>
+  if (type === 'h2') return <h2 className="pt-4 text-xl font-bold sm:pt-6 sm:text-2xl tracking-tight text-ink">{text}</h2>
   if (type === 'table') return <Table head={head} rows={rows} />
   if (type === 'formula') {
-    return <p className="rounded-lg bg-navy px-5 py-4 text-lg font-semibold text-white">{text}</p>
+    return <p className="rounded-lg bg-navy px-4 py-3 text-base sm:px-5 sm:py-4 sm:text-lg font-semibold text-white">{text}</p>
   }
   if (type === 'ul') {
     return (
@@ -37,7 +37,7 @@ const Block = ({ type, text, items, head, rows }) => {
 
 // Renders the text blocks used by the legal pages and blog posts.
 const ContentBlocks = ({ blocks }) => (
-  <div className="max-w-[44rem] space-y-5 leading-relaxed text-ink/85">
+  <div className="max-w-[44rem] space-y-4 leading-relaxed sm:space-y-5 text-ink/85">
     {blocks.map((block, index) => <Block key={index} {...block} />)}
   </div>
 )

@@ -9,19 +9,19 @@ const DETAILS = [
 ]
 
 const ContactSection = () => (
-  <section className="shell grid gap-14 py-14 md:py-20 lg:grid-cols-[1.5fr_1fr] lg:gap-20">
+  <section className="shell grid gap-10 py-8 sm:gap-14 sm:py-14 md:py-20 lg:grid-cols-[1.5fr_1fr] lg:gap-20">
     <div>
-      <Heading title="Send us a message" className="mb-8" />
+      <Heading title="Send us a message" className="mb-5 sm:mb-8" />
       <ContactForm />
     </div>
     <aside>
-      <h2 className="text-2xl font-bold tracking-tight">Or email us directly</h2>
-      <dl className="mt-5 border-t border-line">
+      <h2 className="text-xl font-bold sm:text-2xl tracking-tight">Or email us directly</h2>
+      <dl className="mt-4 border-t sm:mt-5 border-line">
         {DETAILS.map(([label, email]) => (
-          <div key={email} className="border-b border-line py-4">
+          <div key={email} className="border-b border-line py-3 sm:py-4">
             <dt className="text-muted">{label}</dt>
             <dd className="mt-0.5">
-              <a href={`mailto:${email}`} className="text-lg font-semibold text-brand underline-offset-4 [overflow-wrap:anywhere] hover:underline">
+              <a href={`mailto:${email}`} className="font-semibold text-brand sm:text-lg underline-offset-4 [overflow-wrap:anywhere] hover:underline">
                 {email}
               </a>
             </dd>

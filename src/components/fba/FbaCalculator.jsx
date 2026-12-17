@@ -16,7 +16,7 @@ const FbaCalculator = ({ headingAs = 'h2' }) => {
   const change = (name, value) => setValues((current) => ({ ...current, [name]: value }))
 
   return (
-    <section id="calculator" className="bg-navy py-16 text-white md:py-24">
+    <section id="calculator" className="bg-navy py-10 text-white sm:py-16 md:py-24">
       <div className="shell">
         <Heading as={headingAs} title="Amazon FBA Profit Calculator">
           Estimate your Amazon US product costs, fees, net profit, profit margin and return on
@@ -26,16 +26,16 @@ const FbaCalculator = ({ headingAs = 'h2' }) => {
         <motion.div
           {...onLoad}
           variants={fadeUp()}
-          className="mt-10 grid items-start gap-10 lg:grid-cols-[1.15fr_1fr] lg:gap-16"
+          className="mt-6 grid items-start gap-8 sm:mt-10 sm:gap-10 lg:grid-cols-[1.15fr_1fr] lg:gap-16"
         >
           <form
             onSubmit={(event) => event.preventDefault()}
-            className="rounded-2xl bg-white p-5 text-ink sm:p-8"
+            className="rounded-xl bg-white p-4 text-ink sm:rounded-2xl sm:p-8"
           >
             {FIELD_GROUPS.map(({ title, fields }) => (
-              <fieldset key={title} className="mb-8">
-                <legend className="text-xl font-bold">{title}</legend>
-                <div className="mt-4 grid gap-5 sm:grid-cols-2">
+              <fieldset key={title} className="mb-6 sm:mb-8">
+                <legend className="text-lg font-bold sm:text-xl">{title}</legend>
+                <div className="mt-3 grid gap-3 sm:mt-4 sm:gap-5 sm:grid-cols-2">
                   {fields.map((field) => (
                     <FbaField
                       key={field.name}

@@ -21,7 +21,7 @@ const FeeBar = ({ result }) => {
     .map((part) => ({ ...part, share: (part.amount / whole) * 100 }))
 
   return (
-    <figure className="mt-7">
+    <figure className="mt-5 sm:mt-7">
       <figcaption className="text-[15px] text-white/80">
         {isLoss
           ? `Your costs are ${formatMoney(-profit)} more than the ${formatMoney(price)} selling price.`
@@ -41,9 +41,9 @@ const FeeBar = ({ result }) => {
           </motion.div>
         ))}
       </div>
-      <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-1.5 text-sm text-white/85">
+      <ul className="mt-3 flex flex-wrap gap-x-3.5 gap-y-1.5 text-[13px] text-white/85 sm:gap-x-5 sm:text-sm">
         {parts.map(({ name, fill }) => (
-          <li key={name} className="flex items-center gap-2">
+          <li key={name} className="flex items-center gap-1.5">
             <span className={`size-3 rounded-xs ${fill}`} />
             {name}
           </li>

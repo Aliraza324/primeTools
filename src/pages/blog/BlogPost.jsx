@@ -18,7 +18,7 @@ const BlogPost = () => {
       <PageHero key={slug} title={post.title}>{formatDate(post.date)}</PageHero>
       <PostBody blocks={post.blocks} />
       <section className="border-t border-line">
-        <div className="shell pt-14 pb-8">
+        <div className="shell pt-9 pb-8 sm:pt-14">
           <Heading title="More articles" />
           <PostList posts={POSTS.filter((item) => item !== post)} />
         </div>

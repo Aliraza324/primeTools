@@ -15,19 +15,19 @@ const Hero = () => (
       <motion.div
         {...onLoad}
         variants={stagger(0.1)}
-        className="flex flex-col items-start justify-center py-14 md:py-20 lg:max-w-[36rem]"
+        className="flex flex-col items-start justify-center py-9 sm:py-14 md:py-20 lg:max-w-[36rem]"
       >
         <motion.h1
           variants={fadeUp()}
-          className="text-[2.6rem] leading-[1.05] font-bold tracking-tight text-balance sm:text-6xl"
+          className="text-[2.1rem] leading-[1.08] font-bold tracking-tight text-balance sm:text-6xl sm:leading-[1.05]"
         >
           Know your profit before you sell
         </motion.h1>
-        <motion.p variants={fadeUp()} className="mt-6 max-w-[46ch] text-lg leading-relaxed text-muted">
+        <motion.p variants={fadeUp()} className="mt-4 max-w-[46ch] text-base leading-relaxed text-muted sm:mt-6 sm:text-lg">
           PrimeToolPro makes free online tools that run in your browser. Start with the Amazon FBA
           calculator: enter your costs and see fees, net profit and ROI instantly.
         </motion.p>
-        <motion.div variants={fadeUp()} className="mt-9 flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
+        <motion.div variants={fadeUp()} className="mt-6 flex sm:mt-9 w-full flex-col gap-3 sm:w-auto sm:flex-row">
           <Button href="#calculator">
             Calculate my profit
             <AnimatedIcon icon={ArrowRightIcon} size={20} />
@@ -36,7 +36,7 @@ const Hero = () => (
         </motion.div>
       </motion.div>
 
-      <div className="-mx-5 flex items-center justify-center bg-brand px-5 py-12 sm:-mx-8 lg:mx-0 lg:justify-end lg:bg-transparent lg:px-0">
+      <div className="-mx-4 flex items-center justify-center bg-brand px-4 py-8 sm:py-12 sm:-mx-8 lg:mx-0 lg:justify-end lg:bg-transparent lg:px-0">
         <HeroReceipt />
       </div>
     </div>

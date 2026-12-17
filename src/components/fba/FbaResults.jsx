@@ -18,7 +18,7 @@ const ProfitFigure = ({ profit }) => {
 
   return (
     <div>
-      <p className="text-lg font-medium text-white/80">
+      <p className="font-medium text-white/80 sm:text-lg">
         {isLoss ? 'Net loss per unit' : 'Net profit per unit'}
       </p>
       <motion.p
@@ -39,11 +39,11 @@ const FbaResults = ({ result }) => (
       <>
         <ProfitFigure profit={result.profit} />
         <FeeBar result={result} />
-        <dl className="mt-8 border-t border-white/20">
+        <dl className="mt-5 border-t sm:mt-8 border-white/20">
           {rowsFor(result).map(([label, value]) => (
-            <div key={label} className="flex items-baseline justify-between gap-4 border-b border-white/20 py-3">
+            <div key={label} className="flex items-baseline justify-between gap-4 border-b border-white/20 py-2.5 sm:py-3">
               <dt className="text-white/80">{label}</dt>
-              <dd className="text-right text-lg font-semibold tabular-nums">{value}</dd>
+              <dd className="text-right font-semibold sm:text-lg tabular-nums">{value}</dd>
             </div>
           ))}
         </dl>

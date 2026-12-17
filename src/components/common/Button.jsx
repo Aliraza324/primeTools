@@ -8,7 +8,7 @@ const VARIANTS = {
 
 const SIZES = {
   sm: 'min-h-11 px-5 text-[15px]',
-  md: 'min-h-13 px-7 text-base',
+  md: 'min-h-12 px-6 text-[15px] sm:min-h-13 sm:px-7 sm:text-base',
 }
 
 // `to` renders a router link, `href` a plain link, neither renders a button.

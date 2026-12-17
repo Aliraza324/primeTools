@@ -13,7 +13,7 @@ const FaqItem = ({ id, question, answer, isOpen, onToggle }) => (
         onClick={onToggle}
         aria-expanded={isOpen}
         aria-controls={`${id}-panel`}
-        className="flex w-full cursor-pointer items-center justify-between gap-6 py-5 text-left text-lg font-semibold hover:text-brand"
+        className="flex w-full cursor-pointer items-center justify-between gap-4 py-4 text-left text-base font-semibold hover:text-brand sm:gap-6 sm:py-5 sm:text-lg"
       >
         {question}
         <span className={`shrink-0 text-brand transition-transform duration-300 ${isOpen ? 'rotate-180' : ''}`}>
@@ -29,7 +29,7 @@ const FaqItem = ({ id, question, answer, isOpen, onToggle }) => (
       inert={!isOpen}
       className="overflow-hidden"
     >
-      <p className="max-w-[62ch] pb-6 leading-relaxed text-muted">{answer}</p>
+      <p className="max-w-[62ch] pb-5 text-[15px] leading-relaxed text-muted sm:pb-6 sm:text-base">{answer}</p>
     </motion.div>
   </div>
 )
@@ -38,7 +38,7 @@ const Faq = ({ title, items }) => {
   const [openIndex, setOpenIndex] = useState(0)
 
   return (
-    <section className="shell grid gap-8 py-16 md:py-24 lg:grid-cols-[1fr_1.7fr] lg:gap-16">
+    <section className="shell grid gap-5 py-10 sm:gap-8 sm:py-16 md:py-24 lg:grid-cols-[1fr_1.7fr] lg:gap-16">
       <Heading title={title} />
       <motion.div {...inView} variants={fadeUp()} className="border-t border-line">
         {items.map((item, index) => (

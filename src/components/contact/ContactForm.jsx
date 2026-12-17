@@ -7,7 +7,7 @@ const FIELDS = [
   { name: 'name', label: 'Full name', autoComplete: 'name' },
   { name: 'email', label: 'Email address', type: 'email', autoComplete: 'email' },
   { name: 'subject', label: 'Subject', wide: true },
-  { name: 'message', label: 'Message', as: 'textarea', rows: 6, wide: true },
+  { name: 'message', label: 'Message', as: 'textarea', rows: 5, wide: true },
 ]
 
 const inputStyle =
@@ -30,7 +30,7 @@ const ContactForm = () => {
   }
 
   return (
-    <form onSubmit={handleSubmit} data-icon-parent className="grid gap-5 sm:grid-cols-2">
+    <form onSubmit={handleSubmit} data-icon-parent className="grid gap-4 sm:gap-5 sm:grid-cols-2">
       {FIELDS.map(({ name, label, as: Tag = 'input', wide, ...props }) => (
         <div key={name} className={wide ? 'sm:col-span-2' : ''}>
           <label htmlFor={`contact-${name}`} className="text-[15px] font-medium">{label}</label>

@@ -26,9 +26,9 @@ const Header = () => {
       className="sticky top-0 z-40 border-b border-line bg-white"
       onKeyDown={(event) => event.key === 'Escape' && close()}
     >
-      <div className="shell flex h-16 items-center justify-between gap-6 lg:h-20">
-        <Link to="/" onClick={close} className="shrink-0">
-          <img src={logo} alt="PrimeToolPro home" width="772" height="192" className="h-9 w-auto lg:h-11" />
+      <div className="shell flex h-14 sm:h-16 items-center justify-between gap-6 lg:grid lg:h-20 lg:grid-cols-[1fr_auto_1fr]">
+        <Link to="/" onClick={close} className="shrink-0 justify-self-start">
+          <img src={logo} alt="PrimeToolPro home" width="772" height="192" className="h-8 w-auto sm:h-9 lg:h-11" />
         </Link>
 
         <nav aria-label="Main" className="hidden items-center gap-8 lg:flex">
@@ -37,10 +37,13 @@ const Header = () => {
               {label}
             </NavLink>
           ))}
+        </nav>
+
+        <div className="hidden justify-self-end lg:block">
           <Button to="/amazon-fba-profit-calculator" size="sm">
             Open calculator
           </Button>
-        </nav>
+        </div>
 
         <button
           type="button"
@@ -48,7 +51,7 @@ const Header = () => {
           aria-expanded={isOpen}
           aria-controls="mobile-menu"
           aria-label={isOpen ? 'Close menu' : 'Open menu'}
-          className="-mr-2.5 grid size-11 cursor-pointer place-items-center lg:hidden"
+          className="-mr-2 grid size-11 cursor-pointer place-items-center lg:hidden"
         >
           <AnimatedIcon key={isOpen} icon={isOpen ? XIcon : MenuIcon} size={26} />
         </button>

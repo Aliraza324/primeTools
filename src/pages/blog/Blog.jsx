@@ -12,7 +12,7 @@ const Blog = () => (
     <PageHero title="Blog">
       Plain guides to Amazon FBA costs, profit and pricing, with worked examples.
     </PageHero>
-    <section className="shell py-8 md:py-12">
+    <section className="shell pb-8 sm:py-8 md:py-12">
       <PostList posts={POSTS} />
     </section>
   </>

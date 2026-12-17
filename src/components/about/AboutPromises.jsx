@@ -13,29 +13,29 @@ const PROMISES = [
 
 const AboutPromises = () => (
   <section className="bg-navy text-white">
-    <div className="shell py-16 md:py-24">
+    <div className="shell py-10 sm:py-16 md:py-24">
       <Heading title="Why choose PrimeToolPro" />
       <motion.ul
         {...inView}
         variants={stagger(0.08)}
-        className="mt-10 grid gap-x-12 border-t border-white/20 md:grid-cols-2"
+        className="mt-6 grid sm:mt-10 gap-x-12 border-t border-white/20 md:grid-cols-2"
       >
         {PROMISES.map(([title, text]) => (
           <motion.li
             key={title}
             variants={fadeUp()}
             data-icon-parent
-            className="flex gap-4 border-b border-white/20 py-6"
+            className="flex gap-4 border-b border-white/20 py-4 sm:py-6"
           >
             <AnimatedIcon icon={CircleCheckIcon} size={28} className="text-sky" />
             <div>
-              <h3 className="text-xl font-semibold">{title}</h3>
-              <p className="mt-1 text-white/75">{text}</p>
+              <h3 className="text-[17px] font-semibold sm:text-xl">{title}</h3>
+              <p className="mt-0.5 text-[15px] text-white/75 sm:mt-1 sm:text-base">{text}</p>
             </div>
           </motion.li>
         ))}
       </motion.ul>
-      <Button to="/tools" className="mt-10">Explore tools</Button>
+      <Button to="/tools" className="mt-7 w-full sm:mt-10 sm:w-auto">Explore tools</Button>
     </div>
   </section>
 )

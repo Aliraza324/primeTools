@@ -19,16 +19,16 @@ const STORY = [
 ]
 
 const AboutStory = () => (
-  <section className="shell divide-y divide-line py-6 md:py-10">
+  <section className="shell divide-y divide-line py-2 sm:py-6 md:py-10">
     {STORY.map(({ title, text }) => (
       <motion.div
         key={title}
         {...inView}
         variants={fadeUp()}
-        className="grid gap-5 py-10 md:py-14 lg:grid-cols-[1fr_1.7fr] lg:gap-16"
+        className="grid gap-3 py-7 sm:gap-5 sm:py-10 md:py-14 lg:grid-cols-[1fr_1.7fr] lg:gap-16"
       >
         <Heading title={title} />
-        <div className="max-w-[62ch] space-y-5 text-lg leading-relaxed text-muted">
+        <div className="max-w-[62ch] space-y-4 leading-relaxed text-muted sm:space-y-5 sm:text-lg">
           {text.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
         </div>
       </motion.div>
