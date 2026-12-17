@@ -90,18 +90,16 @@ export const useCountUp = (value, format, duration = 0.6, delay = 0) => {
   return useTransform(number, format)
 }
 
-// ---------- Canvas: squares that form a word and scatter around the cursor ----------
-// `build(width, height)` returns the squares at rest. Usage: usePixelScatter(canvasRef, build)
-export const usePixelScatter = (canvasRef, build) => {
+// ---------- Canvas: squares that gather into a shape and scatter around the cursor ----------
+// `build(width, height)` returns the squares at rest, `reach` is the cursor radius (share of width).
+export const usePixelScatter = (canvasRef, build, reach = 0.07) => {
   const reduceMotion = useReducedMotion()
 
   useEffect(() => {
     const canvas = canvasRef.current
     const ctx = canvas.getContext('2d')
-    const css = getComputedStyle(canvas)
-    const color = (name) => css.getPropertyValue(`--color-${name}`)
-    let [dots, fills] = [[], {}]
-    let pointer = null
+    const color = (name) => getComputedStyle(canvas).getPropertyValue(`--color-${name}`)
+    let [dots, fills, pointer] = [[], {}, null]
     let visible = false
     let started = false
     let frame = 0
@@ -120,7 +118,7 @@ export const usePixelScatter = (canvasRef, build) => {
     }
 
     const tick = () => {
-      const radius = Math.max(60, canvas.clientWidth * 0.07)
+      const radius = Math.max(60, canvas.clientWidth * reach)
       let moving = false
       dots.forEach((dot) => {
         let pushX = dot.dx * -0.035
@@ -159,11 +157,9 @@ export const usePixelScatter = (canvasRef, build) => {
 
       const scatter = started || reduceMotion ? 0 : width * 0.08
       dots = build(width, height).map((dot) => ({
-        ...dot,
+        ...dot, vx: 0, vy: 0,
         dx: (Math.random() - 0.5) * scatter,
         dy: (Math.random() - 0.7) * scatter,
-        vx: 0,
-        vy: 0,
         drift: 0.5 + Math.random(),
       }))
       draw()
@@ -174,7 +170,12 @@ export const usePixelScatter = (canvasRef, build) => {
       pointer = next
       wake()
     }
-    const move = ({ offsetX: x, offsetY: y }) => point({ x, y })
+    // Listens on the whole section, because text and cards can cover the canvas.
+    const area = canvas.closest('section') ?? canvas
+    const move = ({ clientX, clientY }) => {
+      const { left, top } = canvas.getBoundingClientRect()
+      point({ x: clientX - left, y: clientY - top })
+    }
     const leave = () => point(null)
     const resize = new ResizeObserver(layout)
     const watch = new IntersectionObserver(([entry]) => {
@@ -185,16 +186,15 @@ export const usePixelScatter = (canvasRef, build) => {
 
     resize.observe(canvas)
     watch.observe(canvas)
-    const events = new AbortController()
-    const { signal } = events
-    canvas.addEventListener('pointermove', move, { signal })
-    canvas.addEventListener('pointerleave', leave, { signal })
-    canvas.addEventListener('pointercancel', leave, { signal })
+    area.addEventListener('pointermove', move)
+    const exits = ['pointerleave', 'pointercancel']
+    exits.forEach((name) => area.addEventListener(name, leave))
     return () => {
       cancelAnimationFrame(frame)
       resize.disconnect()
       watch.disconnect()
-      events.abort()
+      area.removeEventListener('pointermove', move)
+      exits.forEach((name) => area.removeEventListener(name, leave))
     }
-  }, [canvasRef, build, reduceMotion])
+  }, [canvasRef, build, reach, reduceMotion])
 }

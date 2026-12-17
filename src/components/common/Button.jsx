@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 const VARIANTS = {
   primary: 'bg-brand text-white hover:bg-brand-dark',
   outline: 'border-2 border-line text-ink hover:border-brand hover:text-brand',
+  outlineLight: 'border-2 border-white/30 text-white hover:border-white hover:bg-white/10',
   white: 'bg-white text-brand hover:bg-navy hover:text-white',
 }
 
