@@ -2,7 +2,7 @@ import { lazy } from 'react'
 import { createBrowserRouter } from 'react-router-dom'
 import Layout from '../components/layout/Layout'
 
-const Home = lazy(() => import('../pages/home/Home'))
+const Home = lazy(() => import('../pages/home/Home'))  
 const Tools = lazy(() => import('../pages/tools/Tools'))
 const Fba = lazy(() => import('../pages/fba/Fba'))
 const About = lazy(() => import('../pages/about/About'))

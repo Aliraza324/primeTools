@@ -89,3 +89,112 @@ export const useCountUp = (value, format, duration = 0.6, delay = 0) => {
 
   return useTransform(number, format)
 }
+
+// ---------- Canvas: squares that form a word and scatter around the cursor ----------
+// `build(width, height)` returns the squares at rest. Usage: usePixelScatter(canvasRef, build)
+export const usePixelScatter = (canvasRef, build) => {
+  const reduceMotion = useReducedMotion()
+
+  useEffect(() => {
+    const canvas = canvasRef.current
+    const ctx = canvas.getContext('2d')
+    const css = getComputedStyle(canvas)
+    const color = (name) => css.getPropertyValue(`--color-${name}`)
+    let [dots, fills] = [[], {}]
+    let pointer = null
+    let visible = false
+    let started = false
+    let frame = 0
+
+    const draw = () => {
+      ctx.clearRect(0, 0, canvas.clientWidth, canvas.clientHeight)
+      const paths = { blue: new Path2D(), white: new Path2D(), sky: new Path2D() }
+      dots.forEach(({ x, y, dx, dy, size, tone }) => {
+        const path = paths[Math.abs(dx) + Math.abs(dy) > 6 ? 'sky' : tone]
+        path.roundRect(x + dx - size / 2, y + dy - size / 2, size, size, size * 0.16)
+      })
+      Object.entries(paths).forEach(([tone, path]) => {
+        ctx.fillStyle = fills[tone]
+        ctx.fill(path)
+      })
+    }
+
+    const tick = () => {
+      const radius = Math.max(60, canvas.clientWidth * 0.07)
+      let moving = false
+      dots.forEach((dot) => {
+        let pushX = dot.dx * -0.035
+        let pushY = dot.dy * -0.035
+        if (pointer) {
+          const fromX = dot.x + dot.dx - pointer.x
+          const fromY = dot.y + dot.dy - pointer.y
+          const distance = Math.hypot(fromX, fromY) || 1
+          const force = Math.max(0, 1 - distance / radius) * 4 * dot.drift
+          pushX += (fromX / distance) * force
+          pushY += (fromY / distance) * force
+        }
+        dot.vx = (dot.vx + pushX) * 0.84
+        dot.vy = (dot.vy + pushY) * 0.84
+        dot.dx += dot.vx
+        dot.dy += dot.vy
+        if (Math.hypot(dot.vx, dot.vy) + Math.hypot(pushX, pushY) > 0.01) moving = true
+      })
+      draw()
+      frame = moving && visible ? requestAnimationFrame(tick) : 0
+    }
+    const wake = () => {
+      if (!frame && visible && !reduceMotion) frame = requestAnimationFrame(tick)
+    }
+
+    const layout = () => {
+      const { clientWidth: width, clientHeight: height } = canvas
+      const scale = Math.min(window.devicePixelRatio, 2)
+      canvas.width = width * scale
+      canvas.height = height * scale
+      ctx.scale(scale, scale)
+      const gradient = ctx.createLinearGradient(0, 0, 0, height)
+      gradient.addColorStop(0.2, color('sky'))
+      gradient.addColorStop(1, color('brand'))
+      fills = { blue: gradient, white: '#fff', sky: color('sky') }
+
+      const scatter = started || reduceMotion ? 0 : width * 0.08
+      dots = build(width, height).map((dot) => ({
+        ...dot,
+        dx: (Math.random() - 0.5) * scatter,
+        dy: (Math.random() - 0.7) * scatter,
+        vx: 0,
+        vy: 0,
+        drift: 0.5 + Math.random(),
+      }))
+      draw()
+      wake()
+    }
+
+    const point = (next) => {
+      pointer = next
+      wake()
+    }
+    const move = ({ offsetX: x, offsetY: y }) => point({ x, y })
+    const leave = () => point(null)
+    const resize = new ResizeObserver(layout)
+    const watch = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting
+      started ||= visible
+      wake()
+    }, { threshold: 0.35 })
+
+    resize.observe(canvas)
+    watch.observe(canvas)
+    const events = new AbortController()
+    const { signal } = events
+    canvas.addEventListener('pointermove', move, { signal })
+    canvas.addEventListener('pointerleave', leave, { signal })
+    canvas.addEventListener('pointercancel', leave, { signal })
+    return () => {
+      cancelAnimationFrame(frame)
+      resize.disconnect()
+      watch.disconnect()
+      events.abort()
+    }
+  }, [canvasRef, build, reduceMotion])
+}
