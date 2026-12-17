@@ -1,0 +1,62 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: 'Poppins', system-ui, sans-serif;
+
+  /* Taken from the logo: bright blue to dark navy */
+  --color-brand: #0b5cff;
+  --color-brand-dark: #0546cc;
+  --color-sky: #1ea0ff;
+  --color-navy: #050b3b;
+  --color-ink: #0a1030;
+  --color-muted: #4c5370;
+  --color-line: #dde2ee;
+
+  /* Profit breakdown, checked for colour-blind separation on navy */
+  --color-part-product: #2f7dff;
+  --color-part-fees: #c98500;
+  --color-part-profit: #199e70;
+}
+
+@utility shell {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 76rem;
+  padding-inline: 1.25rem;
+  @media (width >= 40rem) {
+    padding-inline: 2rem;
+  }
+}
+
+/* Torn lower edge of the paper receipt in the hero */
+@utility receipt-edge {
+  --tooth: 14px;
+  padding-bottom: calc(2rem + var(--tooth));
+  mask:
+    conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg)
+      bottom / var(--tooth) calc(var(--tooth) / 2) repeat-x,
+    linear-gradient(#000 0 0) top / 100% calc(100% - var(--tooth) / 2) no-repeat;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+}
+
+body {
+  font-family: var(--font-sans);
+  color: var(--color-ink);
+  background: #fff;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-sky);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
